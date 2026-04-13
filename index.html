@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>GO²JEK ON TIME - Profil & WhatsApp Integration</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="gojek-card">
+        <div class="brand-header">
+            <div class="profile-row">
+                <div class="profile-info" id="profileInfo">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-text">
+                        <div class="user-greeting">Selamat datang,</div>
+                        <div class="user-name-header" id="headerUserName"></div>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" id="editProfileBtn"><i class="fas fa-pen"></i> Edit Profil</button>
+            </div>
+            <div class="brand-title">
+                <h1>
+                    <i class="fas fa-bolt"></i> GO²JEK <span style="font-size: 1.2rem;">ON TIME</span>
+                </h1>
+                <div class="brand-sub"><i class="fab fa-whatsapp"></i> Real-time • WA Integration • Profil Aktif</div>
+                <div class="badge"><i class="fas fa-check-circle"></i> Pesan & Konfirmasi via WhatsApp</div>
+            </div>
+        </div>
+
+        <div class="promo-banner">
+            <div class="promo-text"><i class="fas fa-tag"></i> GOFOOD20 — Diskon 20% max Rp10k</div>
+            <button class="copy-code" id="copyPromoBtn"><i class="far fa-copy"></i> Salin kode</button>
+        </div>
+
+        <div class="form-panel">
+            <div class="input-label"><i class="fas fa-motorcycle"></i> Pilih Layanan</div>
+            <div class="service-tiles" id="serviceTiles">
+                <div class="service-option" data-service="goride"><i class="fas fa-motorcycle"></i><span>GoRide</span></div>
+                <div class="service-option" data-service="gocar"><i class="fas fa-car"></i><span>GoCar</span></div>
+                <div class="service-option" data-service="gosend"><i class="fas fa-box"></i><span>GoSend</span></div>
+                <div class="service-option" data-service="gofood"><i class="fas fa-utensils"></i><span>GoFood</span></div>
+            </div>
+            <input type="hidden" id="layanan" value="goride">
+
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-user"></i> Nama Pemesan</div>
+                <input type="text" id="namaUser" placeholder="Nama lengkap" value="">
+            </div>
+            <div class="input-group">
+                <div class="input-label"><i class="fab fa-whatsapp"></i> No. WhatsApp</div>
+                <input type="tel" id="noWaUser" placeholder="08xxxxxxxxxx" value="">
+            </div>
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-map-pin"></i> Lokasi Penjemputan</div>
+                <input type="text" id="jemput" placeholder="Stasiun, mall" value="">
+            </div>
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-flag-checkered"></i> Lokasi Tujuan</div>
+                <input type="text" id="tujuan" placeholder="Tujuan akhir" value="Bandara SIM">
+            </div>
+            <div class="row-dual">
+                <div class="input-group"><div class="input-label"><i class="fas fa-road"></i> Jarak (km)</div><input type="number" id="jarak" step="0.1" value=""></div>
+                <div class="input-group"><div class="input-label"><i class="fas fa-clock"></i> Waktu (menit)</div><input type="number" id="waktuTempuh" step="1" value=""></div>
+            </div>
+
+            <div class="extra-features">
+                <div class="feature-chip" id="promoChip"><i class="fas fa-gift"></i> Promo 20%</div>
+                <div class="feature-chip" id="insuranceChip"><i class="fas fa-shield-alt"></i> Asuransi +3k</div>
+                <div class="feature-chip" id="priorityChip"><i class="fas fa-crown"></i> Prioritas +5k</div>
+            </div>
+
+            <button class="btn-primary" id="hitungBtn"><i class="fas fa-calculator"></i> Hitung Tarif</button>
+            
+            <div class="price-card">
+                <div class="price-label">TOTAL PERJALANAN</div>
+                <div id="outputHarga">Rp 0</div>
+                <div class="detail-estimate">
+                    <span><i class="fas fa-road"></i> <span id="jarakDetail">0 km</span></span>
+                    <span><i class="fas fa-hourglass"></i> <span id="waktuDetail">0 menit</span></span>
+                    <span><i class="fas fa-tachometer-alt"></i> <span id="layananDetail">GoRide</span></span>
+                </div>
+                <div id="promoDetailText" style="font-size:0.7rem; color:#d97706;"></div>
+            </div>
+
+            <button class="btn-primary" id="pesanBtn"><i class="fas fa-check-circle"></i> Pesan Gojek</button>
+            <button class="btn-primary btn-wa" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Konfirmasi & Kirim WA</button>
+            <button class="btn-primary btn-secondary" id="riwayatBtn"><i class="fas fa-history"></i> Riwayat Terakhir</button>
+            
+            <div class="footer-note">
+                <i class="fas fa-lock"></i> Pembayaran Cash/GoPay • Notifikasi otomatis ke admin & pengguna via WA
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toastMessage" class="toast-msg"></div>
+
+<div id="profileModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-user-edit"></i> Edit Profil</h3>
+        <input type="text" id="editNama" placeholder="Nama Lengkap">
+        <input type="tel" id="editNoWa" placeholder="Nomor WhatsApp">
+        <div class="avatar-options" id="avatarOptions"></div>
+        <button id="saveProfileBtn">Simpan Profil</button>
+        <button id="closeModalBtn" style="background:#ccc; color:#333; margin-top:8px;">Tutup</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
